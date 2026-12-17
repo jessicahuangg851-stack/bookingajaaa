@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BookingAja - Reset kata sandi akun Anda."
+    />
+    <meta name="author" content="BookingAja" />
+    <title>Lupa Kata Sandi - BookingAja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style (1).css" />
+    <link rel="stylesheet" href="bookingaja.css" />
+    <style>
+      .reset-steps {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px;
+        display: flex;
+        gap: 8px;
+      }
+      .reset-steps span {
+        flex: 1;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--border, #444);
+      }
+      .reset-steps span.on {
+        background: var(--accent, #c8a15a);
+      }
+      .otp-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .otp-row input {
+        flex: 1;
+        text-align: center;
+        letter-spacing: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">
+              BOOKING<span>AJA</span><small>Luxury Stays</small>
+            </div>
+          </a>
+          <nav class="main-nav" aria-label="Navigasi utama">
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+              <li><a href="promo.html">Promo</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="login-page" aria-label="Halaman reset kata sandi">
+        <aside class="login-aside" aria-hidden="true">
+          <a href="index.html" class="logo"
+            ><div class="logo-icon">BJ</div>
+            <div class="logo-text">
+              BOOKING<span>AJA</span><small>Luxury Stays</small>
+            </div></a
+          >
+          <div class="login-aside-copy">
+            <span class="eyebrow">Keamanan</span>
+            <h2>Lupa kata sandi? Tenang, kami bantu.</h2>
+            <p>
+              Masukkan email atau ID admin Anda, lalu ikuti langkah verifikasi
+              untuk membuat kata sandi baru.
+            </p>
+          </div>
+        </aside>
+        <div class="login-container">
+          <div class="login-card">
+            <div class="login-header">
+              <h1>Reset <span class="highlight">kata sandi</span></h1>
+              <p id="resetStepLabel">Langkah 1 dari 3 — verifikasi identitas</p>
+            </div>
+
+            <div class="reset-steps" aria-hidden="true">
+              <span id="stepBar1" class="on"></span>
+              <span id="stepBar2"></span>
+              <span id="stepBar3"></span>
+            </div>
+
+            <!-- Langkah 1: identitas -->
+            <form id="resetStep1" class="role-login-form" novalidate>
+              <div class="form-group">
+                <label for="reset-identity"
+                  >Email / ID Admin / ID Pemilik</label
+                >
+                <input
+                  type="text"
+                  id="reset-identity"
+                  placeholder="contoh: admin@bookingaja.id atau owner"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                Lanjut
+              </button>
+            </form>
+
+            <!-- Langkah 2: kode verifikasi -->
+            <form
+              id="resetStep2"
+              class="role-login-form feature-form-hidden"
+              novalidate
+            >
+              <p style="margin: 0 0 12px">
+                Kode verifikasi 6 digit telah dibuat untuk
+                <strong id="resetIdentityEcho"></strong>. (Demo: kode
+                ditampilkan di bawah.)
+              </p>
+              <div class="otp-row">
+                <input
+                  type="text"
+                  id="reset-code"
+                  placeholder="______"
+                  maxlength="6"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+              <p style="margin: 0 0 12px">
+                Kode verifikasi Anda:
+                <strong id="resetCodeEcho" style="letter-spacing: 2px"></strong>
+              </p>
+              <button type="submit" class="btn btn-primary btn-block">
+                Verifikasi Kode
+              </button>
+            </form>
+
+            <!-- Langkah 3: kata sandi baru -->
+            <form
+              id="resetStep3"
+              class="role-login-form feature-form-hidden"
+              novalidate
+            >
+              <div class="form-group">
+                <label for="reset-pass1">Kata Sandi Baru</label>
+                <input
+                  type="password"
+                  id="reset-pass1"
+                  placeholder="Minimal 8 karakter, ada huruf &amp; angka"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reset-pass2">Konfirmasi Kata Sandi Baru</label>
+                <input
+                  type="password"
+                  id="reset-pass2"
+                  placeholder="Ulangi kata sandi baru"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                Simpan Kata Sandi Baru
+              </button>
+            </form>
+
+            <div class="login-footer">
+              <p>
+                Ingat kata sandi Anda?
+                <a href="login.html">Kembali ke halaman login</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+          <div>
+            <a href="contact.html">Kebijakan Privasi</a>
+            <a href="contact.html">Syarat &amp; Ketentuan</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+        var step = 1;
+        var identity = "";
+        var kind = ""; // "admin" | "owner" | "tamu"
+        var code = "";
+
+        function readJSON(key, fallback) {
+          try {
+            var v = localStorage.getItem(key);
+            return v ? JSON.parse(v) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+        function writeJSON(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+          } catch (e) {
+            alert("Penyimpanan browser tidak tersedia.");
+            return false;
+          }
+        }
+
+        var stepLabel = document.getElementById("resetStepLabel");
+        var bars = [
+          document.getElementById("stepBar1"),
+          document.getElementById("stepBar2"),
+          document.getElementById("stepBar3"),
+        ];
+        var forms = [
+          document.getElementById("resetStep1"),
+          document.getElementById("resetStep2"),
+          document.getElementById("resetStep3"),
+        ];
+
+        function showStep(n) {
+          step = n;
+          forms.forEach(function (form, index) {
+            form.style.display = index === n - 1 ? "block" : "none";
+          });
+          bars.forEach(function (bar, index) {
+            bar.classList.toggle("on", index < n);
+          });
+          var labels = {
+            1: "Langkah 1 dari 3 — verifikasi identitas",
+            2: "Langkah 2 dari 3 — masukkan kode verifikasi",
+            3: "Langkah 3 dari 3 — buat kata sandi baru",
+          };
+          if (stepLabel) stepLabel.textContent = labels[n];
+        }
+
+        function resolveIdentity(raw) {
+          var value = String(raw || "")
+            .trim()
+            .toLowerCase();
+          if (!value) return null;
+          if (value === "owner") return { kind: "owner", label: "Pemilik Web" };
+          var admins = readJSON("adminAccounts", []);
+          var admin = admins.find(function (a) {
+            return String(a.email).toLowerCase() === value;
+          });
+          if (admin)
+            return {
+              kind: "admin",
+              label: admin.nama + " (admin)",
+              email: admin.email,
+            };
+          var users = readJSON("userAccounts", []);
+          var user = users.find(function (u) {
+            return String(u.email).toLowerCase() === value;
+          });
+          if (user)
+            return {
+              kind: "tamu",
+              label: user.nama + " (tamu)",
+              email: user.email,
+            };
+          return null;
+        }
+
+        var step1 = document.getElementById("resetStep1");
+        if (step1) {
+          step1.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var identityInput = document.getElementById("reset-identity");
+            var found = resolveIdentity(identityInput.value);
+            if (!found) {
+              alert(
+                'Akun tidak ditemukan. Gunakan email yang terdaftar, ID admin, atau "owner" untuk pemilik web.',
+              );
+              return;
+            }
+            identity = found;
+            kind = found.kind;
+            code = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById("resetIdentityEcho").textContent =
+              found.label;
+            document.getElementById("resetCodeEcho").textContent = code;
+            showStep(2);
+          });
+        }
+
+        var step2 = document.getElementById("resetStep2");
+        if (step2) {
+          step2.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var entered = (
+              document.getElementById("reset-code").value || ""
+            ).trim();
+            if (entered !== code) {
+              alert("Kode verifikasi salah. Silakan coba lagi.");
+              return;
+            }
+            showStep(3);
+          });
+        }
+
+        var step3 = document.getElementById("resetStep3");
+        if (step3) {
+          step3.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var pass1 = document.getElementById("reset-pass1").value;
+            var pass2 = document.getElementById("reset-pass2").value;
+            if (
+              pass1.length < 8 ||
+              !/[a-zA-Z]/.test(pass1) ||
+              !/[0-9]/.test(pass1)
+            ) {
+              alert(
+                "Kata sandi minimal 8 karakter dan mengandung huruf serta angka.",
+              );
+              return;
+            }
+            if (pass1 !== pass2) {
+              alert("Konfirmasi kata sandi tidak sama.");
+              return;
+            }
+            if (kind === "admin") {
+              var admins = readJSON("adminAccounts", []);
+              var admin = admins.find(function (a) {
+                return String(a.email).toLowerCase() === identity.email;
+              });
+              if (admin) {
+                admin.password = pass1;
+                writeJSON("adminAccounts", admins);
+              }
+            } else if (kind === "tamu") {
+              var users = readJSON("userAccounts", []);
+              var user = users.find(function (u) {
+                return String(u.email).toLowerCase() === identity.email;
+              });
+              if (user) {
+                user.password = pass1;
+                writeJSON("userAccounts", users);
+              }
+            } else if (kind === "owner") {
+              // Kata sandi pemilik web didefinisikan di features.js (owner123),
+              // kata sandi baru pemilik disimpan sebagai override
+              writeJSON("ownerPasswordOverride", pass1);
+            }
+            alert(
+              "Kata sandi untuk " +
+                identity.label +
+                " berhasil diperbarui. Silakan masuk dengan kata sandi baru.",
+            );
+            window.location.href = "login.html";
+          });
+        }
+
+        showStep(1);
+      })();
+    </script>
+  </body>
+</html>

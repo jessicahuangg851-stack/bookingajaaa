@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="BookingAja - Jelajahi koleksi hotel dan villa premium di Indonesia. Temukan akomodasi mewah terbaik dengan harga kompetitif dan fasilitas berkelas dunia.">
+  <meta name="keywords"
+    content="hotel mewah, villa bali, resort premium, akomodasi indonesia, BookingAja, reservasi hotel">
+  <meta name="author" content="BookingAja">
+  <title>Hotel & Villa Premium - BookingAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+</head>
+
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html" class="active" aria-current="page">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="hotels.html" class="btn btn-primary btn-sm">Reservasi</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ============================================
+         PAGE HERO SECTION
+         ============================================ -->
+    <section class="page-hero" aria-label="Judul halaman hotel dan villa">
+      <div class="container">
+        <div class="page-hero-content">
+
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Hotel &amp; Villa</span>
+          </nav>
+
+          <span class="eyebrow">Koleksi BookingAja</span>
+          <h1>Hotel &amp; Villa <span class="highlight">Pilihan</span></h1>
+          <p>Saring berdasarkan destinasi, tipe properti, dan rentang harga untuk menemukan penginapan yang paling sesuai dengan perjalanan Anda.</p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         LISTING LAYOUT WITH CSS-ONLY FILTER SYSTEM
+         ============================================ -->
+    <section aria-label="Daftar hotel dan villa">
+      <div class="container">
+        <div class="filter-system">
+          <div class="listing-layout">
+
+            <!-- ========================
+                 FILTER SIDEBAR
+                 ======================== -->
+            <aside class="filter-sidebar" aria-label="Filter pencarian">
+
+              <!-- Filter: Tipe Akomodasi -->
+              <div class="filter-card">
+                <h3>Tipe Akomodasi</h3>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-hotel" name="type-filter" value="hotel">
+                  <label for="filter-hotel">Hotel</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-villa" name="type-filter" value="villa">
+                  <label for="filter-villa">Villa</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-resort" name="type-filter" value="resort">
+                  <label for="filter-resort">Resort</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-boutique" name="type-filter" value="boutique">
+                  <label for="filter-boutique">Boutique Hotel</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-guesthouse" name="type-filter" value="guesthouse">
+                  <label for="filter-guesthouse">Guest House</label>
+                </div>
+              </div>
+
+              <div class="filter-card">
+                <h3>Pilihan Tamu</h3>
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-popular" name="quick-filter" value="popular">
+                  <label for="filter-popular">Akomodasi populer</label>
+                </div>
+                <div class="filter-option">
+                  <input type="checkbox" id="filter-promo" name="quick-filter" value="promo">
+                  <label for="filter-promo">Sedang promo</label>
+                </div>
+                <label for="filter-min-price" class="filter-control-label">Harga minimum per malam</label>
+                <select id="filter-min-price" class="sort-select">
+                  <option value="">Semua harga</option>
+                  <option value="1000000">Mulai Rp 1.000.000</option>
+                  <option value="3000000">Mulai Rp 3.000.000</option>
+                  <option value="5000000">Mulai Rp 5.000.000</option>
+                </select>
+                <label for="filter-budget" class="filter-control-label">Harga maksimal per malam</label>
+                <select id="filter-budget" class="sort-select">
+                  <option value="">Semua harga</option>
+                  <option value="2000000">Hingga Rp 2.000.000</option>
+                  <option value="5000000">Hingga Rp 5.000.000</option>
+                  <option value="7000000">Hingga Rp 7.000.000</option>
+                  <option value="10000000">Hingga Rp 10.000.000</option>
+                  <option value="15000000">Hingga Rp 15.000.000</option>
+                </select>
+              </div>
+
+              <!-- Filter: Bintang -->
+              <div class="filter-card">
+                <h3>Bintang</h3>
+
+                <div class="filter-option">
+                  <input type="radio" id="star-5" name="star-filter" value="5">
+                  <label for="star-5">&#9733;&#9733;&#9733;&#9733;&#9733; (5)</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="radio" id="star-4" name="star-filter" value="4">
+                  <label for="star-4">&#9733;&#9733;&#9733;&#9733;&#9734; (4+)</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="radio" id="star-3" name="star-filter" value="3">
+                  <label for="star-3">&#9733;&#9733;&#9733;&#9734;&#9734; (3)</label>
+                </div>
+              </div>
+
+              <!-- Filter: Fasilitas -->
+              <div class="filter-card">
+                <h3>Fasilitas</h3>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-wifi" name="amenity-filter" value="wifi">
+                  <label for="amenity-wifi">WiFi</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-pool" name="amenity-filter" value="pool">
+                  <label for="amenity-pool">Kolam Renang</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-spa" name="amenity-filter" value="spa">
+                  <label for="amenity-spa">Spa</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-restaurant" name="amenity-filter" value="restaurant">
+                  <label for="amenity-restaurant">Restoran</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-parking" name="amenity-filter" value="parking">
+                  <label for="amenity-parking">Parkir</label>
+                </div>
+
+                <div class="filter-option">
+                  <input type="checkbox" id="amenity-gym" name="amenity-filter" value="gym">
+                  <label for="amenity-gym">Gym</label>
+                </div>
+              </div>
+
+              <!-- Reset Filter -->
+              <a href="hotels.html" class="btn btn-outline" style="width:100%; text-align:center;">Reset Filter</a>
+
+            </aside>
+
+            <!-- ========================
+                 LISTING RESULTS
+                 ======================== -->
+            <div class="listing-results">
+
+              <!-- Search Results Info Bar -->
+              <div class="search-results-info" id="listingSummary">
+                <div class="search-query">Menampilkan semua <strong>hotel &amp; villa</strong><span class="search-master-id" id="searchMasterId"></span></div>
+                <div class="results-count" id="listingCount" aria-live="polite">8 hasil ditemukan</div>
+              </div>
+              <div class="listing-controls">
+                <label class="sr-only" for="accommodation-search">Cari nama, lokasi, atau ID akomodasi</label>
+                <input type="search" id="accommodation-search" placeholder="Cari nama, kota, atau ID akomodasi">
+                <label for="listing-sort">Urutkan:</label>
+                <select id="listing-sort" class="sort-select">
+                  <option value="recommended">Rekomendasi</option>
+                  <option value="popular">Paling populer</option>
+                  <option value="promo">Promo</option>
+                  <option value="price-low">Harga termurah</option>
+                  <option value="rating">Rating tertinggi</option>
+                </select>
+              </div>
+
+              <!-- ============================================
+                   HOTEL LIST CARDS
+                   ============================================ -->
+
+              <!-- Hotel Card 1: Villa Ayana Bali -->
+              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-001" data-price="3500000" data-popular="true" data-promo="true" data-rating="9.2" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+                <div class="hotel-list-card-image">
+                  <img src="AYANA Resort and Spa, BALI.jpg"
+                    alt="Villa Ayana Bali - Kolam renang infinity dengan pemandangan tebing Jimbaran" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge">Populer</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Jimbaran, Bali
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-001</span>
+                  <h3>Villa Ayana Bali</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 5 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <span class="rating-score">9.2</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Spa</span>
+                    <span class="amenity-tag">Restoran</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Villa
+                    mewah di atas tebing dengan pemandangan Samudra Hindia yang memukau dan kolam renang infinity
+                    privat.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 5.200.000</span>
+                    <span class="hotel-price-current">Rp 3.500.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="ayana-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','Villa Ayana Bali')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                  </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 2: Grand Mercure Jakarta -->
+              <article class="hotel-list-card type-hotel stars-4 amen-wifi amen-restaurant amen-parking amen-gym" data-id="AKM-002" data-price="1800000" data-popular="false" data-promo="true" data-rating="8.8" data-type="hotel" data-stars="4" data-amenities="wifi restaurant parking gym">
+                <div class="hotel-list-card-image">
+                  <img src="grand mercure jkt.jpg"
+                    alt="Grand Mercure Jakarta - Hotel bintang empat di jantung kota Menteng" loading="lazy" width="600"
+                    height="400">
+                  <span class="hotel-badge hotel-badge--promo">Promo</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Menteng, Jakarta
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-002</span>
+                  <h3>Grand Mercure Jakarta</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 4 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span>
+                    </div>
+                    <span class="rating-score">8.8</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Restoran</span>
+                    <span class="amenity-tag">Gym</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Hotel
+                    premium di pusat kota Jakarta dengan akses mudah ke kawasan bisnis dan hiburan.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 2.500.000</span>
+                    <span class="hotel-price-current">Rp 1.800.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="grand-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','Grand Mercure Jakarta')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                  </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 3: The Ritz-Carlton Bali -->
+              <article class="hotel-list-card type-resort stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-003" data-price="5200000" data-popular="true" data-promo="true" data-rating="9.5" data-type="resort" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+                <div class="hotel-list-card-image">
+                  <img src="the ritz carlton bali.jpg"
+                    alt="The Ritz-Carlton Bali - Resort mewah di pantai Nusa Dua dengan pemandangan laut" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge">Populer</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Nusa Dua, Bali
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-003</span>
+                  <h3>The Ritz-Carlton Bali</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 5 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <span class="rating-score">9.5</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Spa</span>
+                    <span class="amenity-tag">Restoran</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Resort
+                    bintang lima legendaris di tepi pantai Nusa Dua dengan villa privat dan layanan butler pribadi.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 7.800.000</span>
+                    <span class="hotel-price-current">Rp 5.200.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="carlton-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','The Ritz-Carlton Bali')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                  </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 4: Hotel Indonesia Kempinski -->
+              <article class="hotel-list-card type-hotel stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-004" data-price="4100000" data-popular="false" data-promo="true" data-rating="9.1" data-type="hotel" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+                <div class="hotel-list-card-image">
+                  <img src="kempinski jkt.jpg"
+                    alt="Hotel Indonesia Kempinski - Hotel bersejarah mewah di Bundaran HI Jakarta" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge hotel-badge--new">Baru</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Bundaran HI, Jakarta
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-004</span>
+                  <h3>Hotel Indonesia Kempinski</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 5 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <span class="rating-score">9.1</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Spa</span>
+                    <span class="amenity-tag">Restoran</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Ikon
+                    kemewahan Jakarta sejak 1962, terletak di jantung kota tepat di Bundaran HI dengan suite bergaya
+                    klasik.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 5.800.000</span>
+                    <span class="hotel-price-current">Rp 4.100.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="kempinski-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','Hotel Indonesia Kempinski')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                  </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 5: Amanjiwo Borobudur -->
+              <article class="hotel-list-card type-boutique stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking" data-id="AKM-005" data-price="8500000" data-popular="true" data-promo="true" data-rating="9.8" data-type="boutique" data-stars="5" data-amenities="wifi pool spa restaurant parking">
+                <div class="hotel-list-card-image">
+                  <img src="amanjiwo brbdr.jpg"
+                    alt="Amanjiwo Borobudur - Resort eksklusif dengan pemandangan Candi Borobudur" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge">Populer</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Magelang, Jawa Tengah
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-005</span>
+                  <h3>Amanjiwo Borobudur</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 5 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <span class="rating-score">9.8</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Spa</span>
+                    <span class="amenity-tag">Restoran</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Resort
+                    paling eksklusif di Indonesia dengan pemandangan langsung ke Candi Borobudur dan arsitektur Jawa
+                    kontemporer.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 12.000.000</span>
+                    <span class="hotel-price-current">Rp 8.500.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="amanjiwo-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                   <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','Amanjiwo Borobudur')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                   </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 6: Plataran Komodo -->
+              <article class="hotel-list-card type-resort stars-4 amen-wifi amen-pool amen-restaurant amen-parking" data-id="AKM-006" data-price="4700000" data-popular="false" data-promo="true" data-rating="9.3" data-type="resort" data-stars="4" data-amenities="wifi pool restaurant parking">
+                <div class="hotel-list-card-image">
+                  <img src="plataran komodo.jpg"
+                    alt="Plataran Komodo - Resort eco-luxury di tepi Labuan Bajo dengan pemandangan laut" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge hotel-badge--promo">Promo</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Labuan Bajo, NTT
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-006</span>
+                  <h3>Plataran Komodo</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 4 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span>
+                    </div>
+                    <span class="rating-score">9.3</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Restoran</span>
+                    <span class="amenity-tag">Parkir</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Resort
+                    eco-luxury di gerbang Taman Nasional Komodo dengan villa tropis dan pemandangan laut Flores.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 6.500.000</span>
+                    <span class="hotel-price-current">Rp 4.700.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="plataran-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                   <a href="reservation.html" class="btn btn-primary btn-lg btn-pulse"
+                    onclick="localStorage.setItem('selectedHotel','Plataran Komodo')"
+                    class="btn btn-primary btn-lg btn-pulse">
+                    Pesan Sekarang
+                  </a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 7: Alila Villas Uluwatu -->
+              <article class="hotel-list-card type-villa stars-5 amen-wifi amen-pool amen-spa amen-restaurant amen-parking amen-gym" data-id="AKM-007" data-price="6200000" data-popular="true" data-promo="false" data-rating="9.4" data-type="villa" data-stars="5" data-amenities="wifi pool spa restaurant parking gym">
+                <div class="hotel-list-card-image">
+                  <img src="alila uluwatu.jpg"
+                    alt="Alila Villas Uluwatu - Villa mewah di tebing Uluwatu dengan pemandangan samudra" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge">Populer</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Uluwatu, Bali
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-007</span>
+                  <h3>Alila Villas Uluwatu</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 5 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+                    </div>
+                    <span class="rating-score">9.4</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Kolam Renang</span>
+                    <span class="amenity-tag">Spa</span>
+                    <span class="amenity-tag">Gym</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Villa
+                    kontemporer di tebing Uluwatu dengan arsitektur minimalis yang menyatu dengan pemandangan Samudra
+                    Hindia.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 8.900.000</span>
+                    <span class="hotel-price-current">Rp 6.200.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="alila-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                </div>
+              </article>
+
+              <!-- Hotel Card 8: Hotel Tugu Malang -->
+              <article class="hotel-list-card type-guesthouse stars-3 amen-wifi amen-restaurant amen-parking" data-id="AKM-008" data-price="1200000" data-popular="false" data-promo="false" data-rating="8.5" data-type="guesthouse" data-stars="3" data-amenities="wifi restaurant parking">
+                <div class="hotel-list-card-image">
+                  <img src="tugu malang.jpg"
+                    alt="Hotel Tugu Malang - Guest house bersejarah dengan nuansa budaya Jawa Timur" loading="lazy"
+                    width="600" height="400">
+                  <span class="hotel-badge hotel-badge--economy">Ekonomis</span>
+                </div>
+                <div class="hotel-list-card-body">
+                  <div class="hotel-card-location">
+                    <span aria-hidden="true">&#9906;</span> Malang, Jawa Timur
+                  </div>
+                  <span class="accommodation-code">ID Akomodasi: AKM-008</span>
+                  <h3>Hotel Tugu Malang</h3>
+                  <div class="hotel-card-rating">
+                    <div class="stars" aria-label="Rating 3 bintang">
+                      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span><span>&#9734;</span>
+                    </div>
+                    <span class="rating-score">8.5</span>
+                  </div>
+                  <div class="hotel-card-amenities">
+                    <span class="amenity-tag">WiFi</span>
+                    <span class="amenity-tag">Restoran</span>
+                    <span class="amenity-tag">Parkir</span>
+                  </div>
+                  <p style="color: var(--color-muted); font-size: var(--fs-sm); margin-top: var(--space-sm);">Guest
+                    house bersejarah yang memadukan kemewahan era kolonial dengan seni dan budaya Nusantara yang
+                    autentik.</p>
+                </div>
+                <div class="hotel-list-card-footer">
+                  <div class="hotel-price">
+                    <span class="hotel-price-old">Rp 1.800.000</span>
+                    <span class="hotel-price-current">Rp 1.200.000 <span class="hotel-price-per">/malam</span></span>
+                  </div>
+                  <a href="tugu-detail.html" class="btn btn-outline btn-sm">Lihat Detail</a>
+                  <a href="reservation.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+                </div>
+              </article>
+
+              <!-- No Results Message -->
+              <div class="no-results">
+                <h3>Tidak ada hasil ditemukan</h3>
+                <p>Coba ubah filter pencarian Anda atau reset filter untuk melihat semua hotel.</p>
+                <a href="hotels.html" class="btn btn-primary">Reset Filter</a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="auth.js"></script>
+
+<script src="script.js"></script>
+</body>
+
+</html>

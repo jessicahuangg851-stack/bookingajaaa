@@ -1,0 +1,452 @@
+/* ============================================================
+   BOOKINGAJA — Dark Luxury Theme (override layer)
+   Dimuat SETELAH "style (1).css". Palet: hitam pekat + emas.
+   ============================================================ */
+
+/* ---------- 1. Tokens ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #0b0c0e;
+  --color-primary-light: #121317;
+  --color-secondary: #0e0f12;
+  --color-secondary-light: #0b0c0e;
+  --color-gold: #c9a063;
+  --color-gold-light: #dcb97f;
+  --color-gold-dark: #a9824a;
+  --color-on-accent: #17120a;
+  --color-white: #ffffff;
+  --color-cream: #ece8df;
+  --color-silver: #ece8df;
+  --color-muted: #8d9199;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-card: #131519;
+  --color-card2: #181a1f;
+  --color-card-hover: #1b1d22;
+  --color-surface: #16181c;
+  --color-green: #7cc5a1;
+  --color-yellow: #dcb97f;
+  --color-danger: #e08a8a;
+  --color-info: #8cbce0;
+  --color-success: #7cc5a1;
+  --color-warning: #dcb97f;
+
+  --font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', 'Inter', 'Segoe UI', Arial, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, .45);
+  --shadow-xl: 0 24px 60px rgba(0, 0, 0, .5);
+  --shadow-gold: 0 10px 28px rgba(201, 160, 99, .16);
+}
+
+/* Tema terang (opsional lewat tombol tema) — krem + emas */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #f6f2ea;
+  --color-primary-light: #fbf9f4;
+  --color-secondary: #efe9dd;
+  --color-secondary-light: #f6f2ea;
+  --color-gold: #9c7437;
+  --color-gold-light: #b88b48;
+  --color-gold-dark: #7d5a26;
+  --color-on-accent: #ffffff;
+  --color-cream: #1c1a16;
+  --color-silver: #1c1a16;
+  --color-muted: #6f6a60;
+  --color-border: rgba(0, 0, 0, 0.12);
+  --color-card: #ffffff;
+  --color-card2: #f3eee3;
+  --color-card-hover: #faf6ec;
+  --color-surface: #f1ece1;
+  --shadow-sm: 0 2px 10px rgba(60, 45, 20, .08);
+  --shadow-md: 0 8px 24px rgba(60, 45, 20, .1);
+  --shadow-lg: 0 16px 40px rgba(60, 45, 20, .12);
+  --shadow-xl: 0 24px 60px rgba(60, 45, 20, .14);
+  --shadow-gold: 0 10px 28px rgba(156, 116, 55, .18);
+}
+
+/* ---------- 2. Base ---------- */
+body {
+  background: var(--color-primary);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  letter-spacing: .01em;
+}
+h1, h2, h3, h4, .hotel-card-title, .logo-text {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; }
+h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; }
+.highlight, h1 .highlight, h2 .highlight {
+  font-style: italic; color: var(--color-gold);
+  background: none; -webkit-text-fill-color: currentColor;
+}
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: .68rem; font-weight: 600; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--color-gold);
+}
+::selection { background: var(--color-gold); color: #17120a; }
+
+/* ---------- 3. Header & logo ---------- */
+.site-header {
+  background: rgba(11, 12, 14, .88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+[data-theme="light"] .site-header { background: rgba(246, 242, 234, .9); }
+.logo { gap: 12px; }
+.logo-icon {
+  width: 34px; height: 34px; background: transparent;
+  border: 1px solid var(--color-gold); border-radius: 2px;
+  color: var(--color-gold); font-size: .8rem; font-weight: 600;
+  letter-spacing: .04em;
+}
+.logo:hover .logo-icon { transform: none; background: rgba(201,160,99,.1); }
+.logo-text {
+  font-family: var(--font-body); font-size: .82rem; font-weight: 600;
+  letter-spacing: .3em; color: var(--color-cream);
+}
+.logo-text span { color: var(--color-cream); }
+.logo-text small { font-size: .5rem; letter-spacing: .34em; font-weight: 500; color: var(--color-muted); }
+.main-nav a {
+  font-size: .66rem; font-weight: 600; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--color-muted);
+  border-radius: 0; padding: 8px 14px;
+}
+.main-nav a:hover { color: var(--color-cream); background: transparent; }
+.main-nav a.active, .main-nav a[aria-current="page"] {
+  color: var(--color-gold); background: transparent;
+  outline: 1px solid var(--color-gold); outline-offset: -1px;
+}
+.main-nav a::after, .main-nav a.active::after { display: none; }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  font-family: var(--font-body); font-size: .68rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  border-radius: 2px; box-shadow: none;
+}
+.btn-primary, [data-theme="dark"] .btn-primary {
+  background: var(--color-gold); color: var(--color-on-accent);
+  border: 1px solid var(--color-gold);
+}
+.btn-primary:hover, [data-theme="dark"] .btn-primary:hover {
+  background: var(--color-gold-light); border-color: var(--color-gold-light);
+  color: var(--color-on-accent); transform: translateY(-1px);
+}
+.btn-outline, [data-theme="dark"] .btn-outline {
+  background: transparent; color: var(--color-cream);
+  border: 1px solid var(--color-border);
+}
+.btn-outline:hover, [data-theme="dark"] .btn-outline:hover {
+  background: transparent; color: var(--color-gold); border-color: var(--color-gold);
+}
+.btn-theme, [data-theme="dark"] .btn-theme {
+  background: transparent; border: 1px solid var(--color-border);
+  border-radius: 2px; color: var(--color-muted);
+}
+.btn-pulse { animation: none; }
+
+/* ---------- 5. Hero ---------- */
+.hero { background: var(--color-primary); }
+.hero::before, [data-theme="dark"] .hero::before {
+  background: linear-gradient(180deg, rgba(11,12,14,.55) 0%, rgba(11,12,14,.78) 60%, #0b0c0e 100%);
+}
+.hero-pattern, .hero-deco { display: none; }
+.hero-badge {
+  background: transparent; border: 0; padding: 0;
+  font-size: .68rem; font-weight: 600; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--color-gold);
+}
+.hero-description { color: #c9c6bf; max-width: 560px; font-weight: 400; }
+
+/* ---------- 6. Search bar ---------- */
+.search-bar {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: 2px; box-shadow: var(--shadow-lg); gap: 0; padding: 0; overflow: hidden;
+}
+.search-bar .form-group { padding: 14px 18px; border-right: 1px solid var(--color-border); }
+.search-bar label {
+  font-size: .6rem; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--color-muted);
+}
+.search-bar input, .search-bar select {
+  background: transparent; border: 0; color: var(--color-cream);
+  font-family: var(--font-body); font-size: .85rem; padding: 4px 0;
+}
+.search-bar .btn-primary { border-radius: 0; margin: 0; align-self: stretch; padding-inline: 38px; }
+
+/* ---------- 7. Stats ---------- */
+.stats-bar { background: transparent; border-block: 1px solid var(--color-border); }
+.stat-number { font-family: var(--font-heading); font-weight: 500; color: var(--color-cream); font-size: 2.6rem; }
+.stat-label { font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: var(--color-muted); }
+
+/* ---------- 8. Section titles ---------- */
+.section-title h2::after { display: none; }
+.section-title p { color: var(--color-muted); max-width: 640px; }
+.section-title { margin-bottom: var(--space-2xl); }
+.section-title--row { align-items: flex-end; }
+.section-title:not(.section-title--row) { text-align: center; }
+.section-title:not(.section-title--row) p { margin-inline: auto; }
+
+/* ---------- 9. Hotel cards ---------- */
+.hotel-card {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: 2px; box-shadow: none; overflow: hidden;
+  transition: border-color .3s, transform .3s;
+}
+.hotel-card:hover { border-color: rgba(201,160,99,.5); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.hotel-card-image img { filter: saturate(1.05); }
+.hotel-badge, .hotel-badge--promo, .hotel-badge--new,
+[data-theme="dark"] .hotel-badge--promo, [data-theme="dark"] .hotel-badge--new {
+  background: var(--color-gold); color: #17120a; border-radius: 0;
+  font-size: .58rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  padding: 5px 9px;
+}
+.hotel-score {
+  position: absolute; right: 10px; top: 10px; bottom: auto;
+  background: rgba(0,0,0,.72); color: #fff; border-radius: 0;
+  font-size: .72rem; font-weight: 700; padding: 5px 9px;
+}
+.hotel-score::before { content: "\2605  "; color: var(--color-gold); }
+.hotel-favorite { display: none; }
+.hotel-card-location {
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-muted);
+}
+.hotel-card-title { font-size: 1.55rem; margin: 6px 0; }
+.hotel-card-title a { color: var(--color-cream); }
+.hotel-card-title a:hover { color: var(--color-gold); }
+.stars { color: var(--color-gold); letter-spacing: 2px; font-size: .75rem; }
+.rating-score { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-muted); }
+.amenity-tag {
+  background: transparent; border: 1px solid var(--color-border); border-radius: 0;
+  color: var(--color-muted); font-size: .62rem; padding: 4px 9px;
+}
+.hotel-card-footer { border-top: 1px solid var(--color-border); background: transparent; }
+.hotel-price-old { color: var(--color-muted); font-size: .8rem; }
+.hotel-price-current { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-gold); font-weight: 500; }
+.hotel-price-per { font-family: var(--font-body); font-size: .65rem; color: var(--color-muted); }
+
+/* ---------- 10. Features / About / Testimonials / Promo banner ---------- */
+.feature-card, .testimonial-card {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: 2px; box-shadow: none;
+}
+.feature-card:hover, .testimonial-card:hover { border-color: rgba(201,160,99,.45); transform: none; }
+.feature-icon {
+  background: transparent; border: 1px solid var(--color-gold); color: var(--color-gold);
+  border-radius: 2px;
+}
+.feature-card h3 { font-size: 1.4rem; }
+.feature-card p, .about-home-text p { color: var(--color-muted); }
+.testimonial-text { font-family: var(--font-heading); font-size: 1.2rem; font-style: italic; line-height: 1.55; color: var(--color-cream); }
+.testimonial-avatar {
+  background: transparent; border: 1px solid var(--color-gold); color: var(--color-gold);
+  font-size: .75rem; letter-spacing: .1em;
+}
+.about-home-media img { border-radius: 2px; }
+.about-home-media figcaption { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; }
+.about-home-media figcaption strong, .about-home-stats strong { font-family: var(--font-heading); font-weight: 500; }
+.about-home-stats span { text-transform: uppercase; letter-spacing: .18em; font-size: .6rem; }
+.promo-banner { background: transparent; }
+.promo-banner-inner {
+  background: linear-gradient(135deg, #15171b, #0e0f12);
+  border: 1px solid rgba(201,160,99,.35); border-radius: 2px;
+  text-align: center; box-shadow: none;
+}
+[data-theme="light"] .promo-banner-inner { background: linear-gradient(135deg, #fff, #f3eee3); }
+.promo-banner .promo-code { color: var(--color-muted); letter-spacing: .2em; text-transform: uppercase; font-size: .7rem; }
+.promo-code-value {
+  font-family: var(--font-body); letter-spacing: .25em; color: var(--color-gold);
+  border: 1px dashed var(--color-gold); padding: 8px 16px; background: transparent; border-radius: 0;
+}
+
+/* ---------- 11. Page hero ---------- */
+.page-hero {
+  background: var(--color-primary); border-bottom: 0;
+  padding: 120px 0 48px; text-align: left;
+}
+.page-hero::before, .page-hero::after { display: none; }
+.page-hero .eyebrow { display: block; margin-bottom: 14px; }
+.page-hero h1 { margin-bottom: 14px; }
+.page-hero p { color: var(--color-muted); max-width: 560px; font-size: .92rem; }
+.breadcrumb, .breadcrumb a, .breadcrumb span { font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); }
+.breadcrumb a:hover, .breadcrumb .current { color: var(--color-gold); }
+
+/* ---------- 12. Filter system (hotels) ---------- */
+.filter-card, .filter-sidebar > div {
+  background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; box-shadow: none;
+}
+.filter-card h3 { font-family: var(--font-body); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-gold); }
+.filter-option label, .filter-control-label { color: var(--color-muted); font-size: .8rem; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--color-gold); }
+
+/* ---------- 13. Forms (global) ---------- */
+input, select, textarea {
+  background: #0d0e11; color: var(--color-cream);
+  border: 1px solid var(--color-border); border-radius: 2px;
+  font-family: var(--font-body);
+}
+[data-theme="light"] input, [data-theme="light"] select, [data-theme="light"] textarea { background: #fff; }
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 1px var(--color-gold);
+}
+input::placeholder, textarea::placeholder { color: #5f636b; }
+.form-group label {
+  font-size: .62rem; font-weight: 600; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--color-muted);
+}
+
+/* ---------- 14. Promo (kartu horizontal) ---------- */
+.promo-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.promo-card {
+  display: grid; grid-template-columns: 38% 1fr;
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: 2px; box-shadow: none; overflow: hidden;
+}
+.promo-card:hover { border-color: rgba(201,160,99,.5); transform: none; }
+.promo-card-image { height: 100%; min-height: 260px; }
+.promo-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.promo-card-body { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.promo-discount {
+  position: static; background: none; padding: 0; border-radius: 0;
+  font-family: var(--font-heading); font-size: 2.6rem; font-weight: 500;
+  color: var(--color-gold); line-height: 1;
+}
+.promo-card-body h3 { font-size: 1.6rem; }
+.promo-card-body p { color: var(--color-muted); font-size: .82rem; line-height: 1.7; }
+.promo-card-footer { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.promo-validity { width: 100%; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-muted); }
+button.promo-code, .promo-card .promo-code {
+  background: #0d0e11; border: 1px solid var(--color-border); border-radius: 0;
+  color: var(--color-cream); font-family: var(--font-body); font-size: .72rem;
+  letter-spacing: .2em; padding: 10px 14px; flex: 1;
+  text-align: left; cursor: pointer;
+}
+button.promo-code::after { content: "\29C9"; float: right; color: var(--color-muted); }
+button.promo-code:hover { border-color: var(--color-gold); }
+button.promo-code.copied { background: var(--color-gold); color: #17120a; }
+button.promo-code.copied::after { content: ""; }
+@media (max-width: 900px) {
+  .promo-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .promo-card { grid-template-columns: 1fr; }
+  .promo-card-image { min-height: 180px; }
+}
+
+/* ---------- 15. Kontak ---------- */
+.contact-layout { padding-top: 0; }
+.contact-grid { grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
+.contact-items { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; margin-bottom: 40px; }
+.contact-item { display: flex; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--color-border); }
+.contact-item:last-child { border-bottom: 0; }
+.contact-icon { background: none; border: 0; width: auto; height: auto; color: var(--color-gold); font-size: 1rem; }
+.contact-item h4 { font-family: var(--font-body); font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 4px; font-weight: 600; }
+.contact-item p, .contact-item a { color: var(--color-cream); font-size: .88rem; }
+.faq-heading { font-family: var(--font-body); font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--color-gold); margin-bottom: 8px; font-weight: 600; }
+.faq-list details { border-bottom: 1px solid var(--color-border); background: transparent; border-radius: 0; margin: 0; }
+.faq-list summary {
+  list-style: none; cursor: pointer; padding: 16px 0; font-size: .85rem;
+  color: var(--color-cream); display: flex; justify-content: space-between; gap: 16px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--color-gold); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list details p, .faq-list details ul { color: var(--color-muted); font-size: .82rem; line-height: 1.75; padding-bottom: 12px; }
+.faq-list details ul { padding-left: 18px; list-style: disc; }
+.faq-list a { color: var(--color-gold); }
+.contact-form-card { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; padding: 36px; box-shadow: none; }
+.contact-form-card h3 { font-size: 1.7rem; margin-bottom: 24px; }
+.contact-form-card .form-group label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.contact-form-card .btn-primary { width: 100%; padding: 16px; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 16. Login (split layout) ---------- */
+.login-page {
+  display: grid; grid-template-columns: 1.1fr 1fr; min-height: 100vh;
+  padding: 0; background: var(--color-primary);
+}
+.login-aside {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 40px 56px; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(11,12,14,.55), rgba(11,12,14,.92)),
+    url("tugu1.jpeg") center / cover no-repeat;
+  border-right: 1px solid var(--color-border);
+}
+.login-aside-copy { max-width: 440px; margin-bottom: 40px; }
+.login-aside-copy h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin: 14px 0 18px; }
+.login-aside-copy p { color: #b9b6af; font-size: .85rem; border-top: 1px solid var(--color-border); padding-top: 18px; }
+.login-container { display: flex; align-items: center; justify-content: center; padding: 40px; }
+.login-card {
+  width: 100%; max-width: 440px; background: transparent; border: 0; box-shadow: none; padding: 0;
+}
+.login-header { text-align: left; }
+.login-header .logo { display: none; }
+.login-header h1 { font-size: 2.3rem; }
+.login-header p { color: var(--color-muted); font-size: .8rem; }
+.login-tabs { display: flex; border: 1px solid var(--color-border); border-radius: 2px; background: transparent; margin: 24px 0; }
+.login-tabs label {
+  flex: 1; text-align: center; padding: 11px; cursor: pointer;
+  font-size: .62rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--color-muted);
+}
+.role-badge { background: transparent; border: 1px solid var(--color-gold); color: var(--color-gold); border-radius: 0; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; }
+.role-features { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; }
+.role-features h3 { font-family: var(--font-body); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-gold); }
+.forgot-link { color: var(--color-gold); font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; }
+.login-note { color: var(--color-muted); font-size: .72rem; }
+@media (max-width: 900px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-aside { display: none; }
+}
+
+/* ---------- 17. Halaman detail & reservasi ---------- */
+.detail-gallery-item img { border-radius: 2px; }
+.booking-card, .booking-card-inner, .info-card, .reservation-card, .reservation-form-card,
+.detail-section, .related-hotel-card, .booking-card-wrapper {
+  background: var(--color-card); border: 1px solid var(--color-border); border-radius: 2px; box-shadow: none;
+}
+.booking-card-price strong, .booking-price, .price-main { font-family: var(--font-heading); color: var(--color-gold); }
+.badge-confirmed, .badge-pending, .badge-completed { border-radius: 0; letter-spacing: .12em; text-transform: uppercase; font-size: .6rem; }
+
+/* ---------- 18. Footer ---------- */
+.site-footer { background: #08090a; border-top: 1px solid var(--color-border); }
+[data-theme="light"] .site-footer { background: #ece6d8; }
+.footer-main { text-align: left; }
+.footer-brand p { color: var(--color-muted); font-size: .82rem; }
+.footer-column h4 { font-family: var(--font-body); font-size: .64rem; letter-spacing: .26em; text-transform: uppercase; color: var(--color-gold); font-weight: 600; }
+.footer-column a, .footer-column li { color: var(--color-muted); font-size: .85rem; }
+.footer-column a:hover { color: var(--color-gold); }
+.footer-social a { border: 1px solid var(--color-border); border-radius: 2px; background: transparent; color: var(--color-muted); }
+.footer-social a:hover { border-color: var(--color-gold); color: var(--color-gold); }
+.footer-bottom { border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: .72rem; }
+
+/* ===== Sesi login: chip user & link dashboard (auth.js) ===== */
+.session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(255,255,255,.2));
+  background: rgba(255,255,255,.06);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-actions { flex-wrap: wrap; gap: 8px; }

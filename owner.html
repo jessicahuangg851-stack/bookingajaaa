@@ -1,0 +1,181 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard pemilik web BookingAja - Laporan aktivitas, transaksi, daftar admin, dan hak akses."
+    />
+    <meta name="author" content="BookingAja" />
+    <title>Dashboard Pemilik Web - BookingAja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style (1).css" />
+    <link rel="stylesheet" href="bookingaja.css" />
+    <link rel="stylesheet" href="features.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">
+              BOOKING<span>AJA</span><small>Luxury Stays</small>
+            </div>
+          </a>
+          <nav class="main-nav" aria-label="Navigasi utama">
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+              <li><a href="promo.html">Promo</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a
+              href="login.html"
+              class="btn btn-primary btn-sm"
+              id="ownerLogoutButton"
+              >Logout</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero feature-hero" aria-label="Halaman Pemilik Web">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Pemilik Web</span>
+          </nav>
+          <h1>Dashboard Pemilik Web</h1>
+          <p>
+            Laporan aktivitas &amp; transaksi (FR-13), daftar &amp; pemantauan
+            admin (FR-14), serta pengelolaan hak akses admin (FR-15).
+          </p>
+        </div>
+      </section>
+
+      <section class="feature-section" aria-label="Laporan Pemilik">
+        <div class="container">
+          <div class="owner-report-grid" aria-label="Ringkasan laporan">
+            <div class="owner-report-card">
+              <strong id="owner-total-transaksi">0</strong
+              ><span class="stat-label">Total Transaksi Reservasi</span>
+            </div>
+            <div class="owner-report-card">
+              <strong id="owner-total-pendapatan">Rp 0</strong
+              ><span class="stat-label"
+                >Total Pendapatan (transaksi lunas)</span
+              >
+            </div>
+            <div class="owner-report-card">
+              <strong id="owner-jumlah-admin">0</strong
+              ><span class="stat-label">Jumlah Admin Terdaftar</span>
+            </div>
+            <div class="owner-report-card">
+              <strong id="owner-aktivitas-admin">0</strong
+              ><span class="stat-label">Aktivitas Admin Tercatat</span>
+            </div>
+            <div class="owner-report-card">
+              <strong id="owner-login-terakhir">-</strong
+              ><span class="stat-label">Login Terakhir</span>
+            </div>
+          </div>
+
+          <div class="feature-card" style="margin-bottom: 1.5rem">
+            <h2>Laporan Transaksi Reservasi (FR-13)</h2>
+            <div class="feature-table-wrap" style="margin-top: 1rem">
+              <table class="feature-table">
+                <thead>
+                  <tr>
+                    <th>ID Transaksi</th>
+                    <th>Tamu</th>
+                    <th>Akomodasi</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-transaksi-body">
+                  <tr>
+                    <td colspan="7">Belum ada transaksi.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card">
+              <span class="fr-code">FR-14</span>
+              <h2>Daftar &amp; Pemantauan Admin</h2>
+              <div class="feature-table-wrap" style="margin-top: 1rem">
+                <table class="feature-table" style="min-width: 520px">
+                  <thead>
+                    <tr>
+                      <th>Nama / Email</th>
+                      <th>Login Terakhir</th>
+                      <th>Aktivitas Tercatat</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="owner-admin-body">
+                    <tr>
+                      <td colspan="4">Belum ada admin terdaftar.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <span class="fr-code">FR-15</span>
+              <h2>Pengelolaan Hak Akses Admin</h2>
+              <p>
+                Atur perizinan setiap admin. Perubahan tersimpan langsung dan
+                berlaku di dashboard admin.
+              </p>
+              <div class="feature-table-wrap" style="margin-top: 1rem">
+                <table class="feature-table" style="min-width: 640px">
+                  <thead>
+                    <tr>
+                      <th>Admin</th>
+                      <th>Kelola Akomodasi</th>
+                      <th>Kelola Harga &amp; Promo</th>
+                      <th>Kelola Reservasi</th>
+                      <th>Layanan CS</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="owner-akses-body">
+                    <tr>
+                      <td colspan="6">Belum ada admin terdaftar.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+
+    <script src="features.js"></script>
+  </body>
+</html>

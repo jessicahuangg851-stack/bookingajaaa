@@ -1,0 +1,499 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Reservasi Villa Ayana Bali - Selesaikan pemesanan penginapan mewah Anda di BookingAja.">
+  <meta name="keywords" content="reservasi hotel, booking villa, pemesanan online, BookingAja, villa ayana bali">
+  <meta name="author" content="BookingAja">
+  <title>Reservasi - BookingAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+</head>
+
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="hotels.html" class="btn btn-primary btn-sm">Reservasi</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ============================================
+         PAGE HERO SECTION
+         ============================================ -->
+    <section class="page-hero" aria-label="Halaman Reservasi">
+      <div class="container">
+        <div class="page-hero-content">
+
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <a href="hotels.html">Hotel &amp; Villa</a>
+            <span aria-hidden="true">/</span>
+            <a href="ayana-detail.html" id="reservationHotelBreadcrumb">Villa Ayana Bali</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Reservasi</span>
+          </nav>
+
+          <h1>Reservasi</h1>
+          <p>Lengkapi data pemesanan Anda untuk mengkonfirmasi reservasi di <strong id="reservationHotel">Villa Ayana Bali</strong></p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SEARCH INFO BAR
+         ============================================ -->
+    <section aria-label="Informasi pencarian">
+      <div class="container">
+        <div class="search-results-info">
+          <span class="search-query">Melakukan reservasi untuk <strong id="reservationHotelSummary">Villa Ayana Bali</strong></span>
+          <span class="results-count" id="reservationRateSummary">Pool Villa - Rp 7.800.000/malam</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FORM PROGRESS INDICATOR
+         ============================================ -->
+    <section aria-label="Langkah reservasi">
+      <div class="container">
+        <div class="form-progress">
+          <div class="form-progress-step current">1. Data Pemesan</div>
+          <div class="form-progress-step">2. Detail Menginap</div>
+          <div class="form-progress-step">3. Pembayaran</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         RESERVATION LAYOUT
+         ============================================ -->
+    <section aria-label="Formulir reservasi">
+      <div class="container">
+        <div class="reservation-layout">
+
+          <!-- ========================
+               RESERVATION FORM (Left Column)
+               ======================== -->
+          <div class="reservation-form">
+            <form id="reservationForm" action="confirmation.html" method="GET">
+
+              <!-- Step 1: Data Pemesan -->
+              <div class="form-section">
+                <h3><span class="step-number">1</span> Data Pemesan</h3>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="nama-depan">Nama Depan <span class="required">*</span></label>
+                    <input type="text" id="nama-depan" name="nama-depan" placeholder="Masukkan nama depan" required>
+                    <span class="validation-msg error">Nama depan wajib diisi</span>
+                    <span class="validation-msg success">Nama depan valid</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="nama-belakang">Nama Belakang <span class="required">*</span></label>
+                    <input type="text" id="nama-belakang" name="nama-belakang" placeholder="Masukkan nama belakang"
+                      required>
+                    <span class="validation-msg error">Nama belakang wajib diisi</span>
+                    <span class="validation-msg success">Nama belakang valid</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email <span class="required">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                  <span class="validation-msg error">Alamat email wajib diisi dengan format yang valid</span>
+                  <span class="validation-msg success">Email valid</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="telepon">Nomor Telepon <span class="required">*</span></label>
+                  <input type="tel" id="telepon" name="telepon" placeholder="+62 812 3456 7890" required
+                    pattern="[+0-9\s]{10,15}">
+                  <span class="validation-msg error">Nomor telepon wajib diisi (format: +62 812 3456 7890)</span>
+                  <span class="validation-msg success">Nomor telepon valid</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="negara">Negara <span class="required">*</span></label>
+                  <select id="negara" name="negara" required>
+                    <option value="" disabled selected>Pilih negara</option>
+                    <option value="indonesia">Indonesia</option>
+                    <option value="singapore">Singapura</option>
+                    <option value="malaysia">Malaysia</option>
+                    <option value="thailand">Thailand</option>
+                    <option value="filipina">Filipina</option>
+                    <option value="vietnam">Vietnam</option>
+                    <option value="australia">Australia</option>
+                    <option value="jepang">Jepang</option>
+                    <option value="korsel">Korea Selatan</option>
+                    <option value="cina">Tiongkok</option>
+                    <option value="india">India</option>
+                    <option value="amerika">Amerika Serikat</option>
+                    <option value="inggris">Inggris</option>
+                    <option value="lainnya">Lainnya</option>
+                  </select>
+                  <span class="validation-msg error">Negara wajib dipilih</span>
+                  <span class="validation-msg success">Negara terpilih</span>
+                </div>
+              </div>
+
+              <!-- Step 2: Detail Menginap -->
+              <div class="form-section">
+                <h3><span class="step-number">2</span> Detail Menginap</h3>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="tanggal-checkin">Tanggal Check-in <span class="required">*</span></label>
+                    <input type="date" id="tanggal-checkin" name="tanggal-checkin" required>
+                    <span class="validation-msg error">Tanggal check-in wajib diisi</span>
+                    <span class="validation-msg success">Tanggal check-in valid</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="tanggal-checkout">Tanggal Check-out <span class="required">*</span></label>
+                    <input type="date" id="tanggal-checkout" name="tanggal-checkout" required>
+                    <span class="validation-msg error">Tanggal check-out wajib diisi dan harus setelah check-in</span>
+                    <span class="validation-msg success">Tanggal check-out valid</span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="tamu-dewasa">Jumlah Tamu Dewasa <span class="required">*</span></label>
+                    <select id="tamu-dewasa" name="tamu-dewasa" required>
+                      <option value="1">1 Tamu</option>
+                      <option value="2" selected>2 Tamu</option>
+                      <option value="3">3 Tamu</option>
+                      <option value="4">4 Tamu</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="jumlah-anak">Jumlah Anak</label>
+                    <select id="jumlah-anak" name="jumlah-anak">
+                      <option value="0" selected>0 Anak</option>
+                      <option value="1">1 Anak</option>
+                      <option value="2">2 Anak</option>
+                      <option value="3">3 Anak</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="jumlah-kamar">Jumlah Kamar <span class="required">*</span></label>
+                  <select id="jumlah-kamar" name="jumlah-kamar" required>
+                    <option value="1" selected>1 Kamar</option>
+                    <option value="2">2 Kamar</option>
+                    <option value="3">3 Kamar</option>
+                    <option value="4">4 Kamar</option>
+                    <option value="5">5 Kamar</option>
+                  </select>
+                </div>
+
+                <!-- Room Type Selector - Visual Radio Cards -->
+                <fieldset class="form-group">
+                  <legend>Tipe Kamar <span class="required">*</span></legend>
+
+                  <div class="room-selector">
+
+                    <label class="room-selector-option">
+                      <input type="radio" name="room-type" value="deluxe">
+                      <div class="room-selector-info">
+                        <h4>Deluxe Room</h4>
+                        <p>35m² - Pemandangan taman</p>
+                      </div>
+                      <span class="room-selector-price">Rp 3.500.000</span>
+                    </label>
+
+                    <label class="room-selector-option">
+                      <input type="radio" name="room-type" value="suite">
+                      <div class="room-selector-info">
+                        <h4>Suite Premium</h4>
+                        <p>55m² - Ruang tamu terpisah</p>
+                      </div>
+                      <span class="room-selector-price">Rp 5.200.000</span>
+                    </label>
+
+                    <label class="room-selector-option">
+                      <input type="radio" name="room-type" value="pool-villa" checked>
+                      <div class="room-selector-info">
+                        <h4>Pool Villa</h4>
+                        <p>85m² - Kolam renang pribadi</p>
+                      </div>
+                      <span class="room-selector-price">Rp 7.800.000</span>
+                    </label>
+
+                    <label class="room-selector-option">
+                      <input type="radio" name="room-type" value="presidential">
+                      <div class="room-selector-info">
+                        <h4>Presidential Suite</h4>
+                        <p>120m² - Butler &amp; ruang makan pribadi</p>
+                      </div>
+                      <span class="room-selector-price">Rp 15.000.000</span>
+                    </label>
+
+                  </div>
+
+                  <span class="validation-msg error">Tipe kamar wajib dipilih</span>
+                  <span class="validation-msg success">Tipe kamar terpilih</span>
+                </fieldset>
+
+                <div class="form-group">
+                  <label for="permintaan-khusus">Permintaan Khusus</label>
+                  <textarea id="permintaan-khusus" name="permintaan-khusus"
+                    placeholder="Contoh: Kamar lantai atas, tempat tidur tambahan, kue ulang tahun, dll."></textarea>
+                </div>
+              </div>
+
+              <!-- Step 3: Metode Pembayaran -->
+              <div class="form-section">
+                <h3><span class="step-number">3</span> Metode Pembayaran</h3>
+
+                <div class="payment-methods">
+
+                  <div class="payment-option">
+                    <input type="radio" id="bayar-kartu-kredit" name="metode-pembayaran" value="kartu-kredit" checked>
+                    <label for="bayar-kartu-kredit">Kartu Kredit</label>
+                  </div>
+
+                  <div class="payment-option">
+                    <input type="radio" id="bayar-transfer-bank" name="metode-pembayaran" value="transfer-bank">
+                    <label for="bayar-transfer-bank">Transfer Bank</label>
+                  </div>
+
+                  <div class="payment-option">
+                    <input type="radio" id="bayar-e-wallet" name="metode-pembayaran" value="e-wallet">
+                    <label for="bayar-e-wallet">E-Wallet</label>
+                  </div>
+
+                  <div class="payment-option">
+                    <input type="radio" id="bayar-hotel" name="metode-pembayaran" value="bayar-hotel">
+                    <label for="bayar-hotel">Bayar di Hotel</label>
+                  </div>
+
+                </div>
+
+                <p style="margin-top: var(--space-md); font-size: var(--fs-xs); color: var(--color-muted);">Pembayaran
+                  aman dan terenkripsi</p>
+              </div>
+
+              <!-- Simpan ke Profil Note -->
+              <div class="form-group">
+                <p class="profile-save-note">Setelah konfirmasi, detail reservasi Anda akan tersimpan di <a
+                    href="profile.html">profil</a> untuk memudahkan pemesanan berikutnya.</p>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary btn-lg"
+                style="width: 100%; text-align: center; display: block;">Konfirmasi Reservasi</button>
+
+              <!-- Login Link -->
+              <p
+                style="text-align: center; margin-top: var(--space-lg); font-size: var(--fs-sm); color: var(--color-muted);">
+                Sudah punya akun? <a href="login.html" style="color: var(--color-gold); font-weight: 600;">Masuk</a>
+              </p>
+
+            </form>
+          </div>
+
+          <!-- ========================
+               ORDER SUMMARY (Right Column)
+               ======================== -->
+          <aside class="order-summary" aria-label="Ringkasan pesanan">
+            <div class="order-summary-card">
+
+              <h3>Ringkasan Pesanan</h3>
+
+              <!-- Hotel Info with thumbnail, name, room type -->
+              <div class="order-hotel-info">
+                <div class="order-hotel-thumb">
+                  <img src="AYANA Resort and Spa, BALI.jpg" alt="Villa Ayana Bali" id="orderHotelImage" width="80" height="60">
+                </div>
+                <div>
+                  <div class="order-hotel-name" id="orderHotelName">Villa Ayana Bali</div>
+                  <div class="order-hotel-room" id="orderSummaryRoom">Pool Villa</div>
+                  <div class="order-hotel-dates" id="orderSummaryDates">Pilih tanggal menginap</div>
+                </div>
+              </div>
+
+              <div class="order-item">
+                <span>ID Akomodasi</span>
+                <span id="reservationAccommodationId">AKM-001</span>
+              </div>
+              <div class="order-item">
+                <span>ID Pencarian</span>
+                <span id="reservationSearchId">—</span>
+              </div>
+              <div class="order-item">
+                <span>ID Kamar</span>
+                <span id="reservationRoomId">AKM-001-KMR-03</span>
+              </div>
+
+              <!-- Night Count -->
+              <div class="order-item">
+                <span>Durasi Menginap</span>
+                <span id="summaryNights">0 Malam</span>
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="order-item">
+                <span id="summaryRoomCostLabel">Harga kamar</span>
+                <span id="summaryRoomCost">Rp 0</span>
+              </div>
+
+              <div class="order-item">
+                <span>Pajak &amp; Layanan (11%)</span>
+                <span id="summaryTax">Rp 0</span>
+              </div>
+
+              <div class="order-item">
+                <span>Diskon Member (-10%)</span>
+                <span id="summaryDiscount">-Rp 0</span>
+              </div>
+
+              <div class="order-item">
+                <span>Biaya Layanan</span>
+                <span>Rp 0</span>
+              </div>
+
+              <!-- Promo Code -->
+              <div class="order-promo">
+                <label for="kode-promo">Kode Promo</label>
+                <div class="promo-input-row">
+                  <input type="text" id="kode-promo" name="kode-promo" placeholder="Masukkan kode promo">
+                  <button type="button" class="btn btn-outline btn-sm">Terapkan</button>
+                </div>
+              </div>
+
+              <!-- Total -->
+              <div class="order-item total">
+                <span>Total</span>
+                <span id="grandTotal">Rp 0</span>
+              </div>
+
+              <!-- Help Link -->
+              <p style="margin-top: var(--space-lg); text-align: center; font-size: var(--fs-sm);">
+                Butuh bantuan? <a href="contact.html" style="color: var(--color-gold); font-weight: 600;">Hubungi
+                  kami</a>
+              </p>
+
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

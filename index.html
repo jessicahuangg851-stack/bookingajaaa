@@ -1,0 +1,561 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookingAja adalah platform reservasi hotel dan villa mewah di Indonesia. Temukan penginapan premium, promo eksklusif, dan layanan concierge 24 jam.">
+  <meta name="keywords" content="hotel mewah, villa bali, reservasi hotel, penginapan premium, BookingAja">
+  <meta name="author" content="BookingAja">
+  <title>BookingAja — Hotel &amp; Villa Mewah Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+</head>
+<body>
+<!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html" class="active" aria-current="page">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="hotels.html" class="btn btn-primary btn-sm">Reservasi</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+ <!-- ============================================
+         HERO SECTION
+   ============================================ -->
+    <section class="hero" aria-label="Hero">
+      <!-- Background Pattern Overlay -->
+      <div class="hero-pattern" aria-hidden="true"></div>
+
+      <!-- Decorative Floating Elements -->
+      <div class="hero-deco hero-deco--1" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--2" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--3" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco--4" aria-hidden="true"></div>
+    
+      <div class="hero-slider">
+
+      <div class="slide active">
+        <img src="alila uluwatu.jpg" alt="">
+      </div>
+      <div class="slide">
+        <img src="ayana 2.jpg" alt="">
+      </div>
+      <div class="slide">
+        <img src="delux room.jpg" alt="">
+      </div>
+      <div class="slide">
+        <img src="deluxmercure.jpg" alt="">
+      </div>
+      <div class="slide">
+        <img src="eksklusif weekend.jpg" alt="">
+      </div>
+</div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <span class="hero-badge">&#9733; Pengalaman Menginap Premium</span>
+        <h1>Temukan Penginapan <span class="highlight">Mewah</span> Impian Anda</h1>
+        <p class="hero-description">Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Nikmati kemewahan, ketenangan, dan pelayanan berkelas dunia untuk setiap perjalanan Anda.</p>
+        <div class="hero-actions">
+          <a href="hotels.html" class="btn btn-primary btn-lg">Jelajahi Koleksi</a>
+          <a href="login.html" class="btn btn-outline btn-lg">Login</a>
+          <a href="promo.html" class="btn btn-outline btn-lg">Lihat Promo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SEARCH BAR (Enhanced)
+         ============================================ -->
+    <section class="search-section" aria-label="Pencarian hotel">
+      <div class="container">
+        <form class="search-bar" id="accommodationSearchForm" action="hotels.html" method="GET">
+          <input type="hidden" name="searchId" id="searchId">
+
+          <div class="form-group">
+            <label for="destinasi">Destinasi</label>
+            <input type="text" id="destinasi" name="destinasi" placeholder="Contoh: Bali, Jakarta, Yogyakarta..." required>
+          </div>
+
+          <div class="form-group">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" name="checkin" required>
+          </div>
+
+          <div class="form-group">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" name="checkout" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tamu">Tamu &amp; Kamar</label>
+            <select id="tamu" name="tamu">
+              <option value="1-1">1 Tamu, 1 Kamar</option>
+              <option value="2-1">2 Tamu, 1 Kamar</option>
+              <option value="2-2">2 Tamu, 2 Kamar</option>
+              <option value="3-2">3 Tamu, 2 Kamar</option>
+              <option value="4-2">4 Tamu, 2 Kamar</option>
+              <option value="4-3">4 Tamu, 3 Kamar</option>
+              <option value="6-3">6 Tamu, 3 Kamar</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-pulse">Cari</button>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================
+         STATS BAR
+         ============================================ -->
+    <section class="stats-bar" aria-label="Statistik BookingAja">
+      <div class="container">
+        <div class="stats-grid">
+
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Hotel &amp; Villa</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Tamu Puas</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">Destinasi</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Concierge</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         FEATURED HOTELS (Enhanced)
+         ============================================ -->
+    <section class="featured-hotels" aria-label="Hotel unggulan">
+      <div class="container">
+
+        <div class="section-title section-title--row">
+          <div>
+            <span class="eyebrow">Koleksi Terkurasi</span>
+            <h2>Hotel &amp; Villa Unggulan</h2>
+            <p>Setiap properti telah melewati proses seleksi ketat kami — dari arsitektur, kualitas layanan, hingga pengalaman menginap yang tak terlupakan.</p>
+          </div>
+          <a href="hotels.html" class="btn btn-outline btn-sm">Lihat Semua</a>
+        </div>
+
+        <div class="hotels-grid">
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="amanjiwo brbdr.jpg" alt="Amanjiwo Borobudur - Magelang, Jawa Tengah" loading="lazy" width="600" height="400">
+              <span class="hotel-badge ">Populer</span>
+              <span class="hotel-score">9.8</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Magelang, Jawa Tengah</div>
+              <h3 class="hotel-card-title"><a href="amanjiwo-detail.html">Amanjiwo Borobudur</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 5 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+                <span class="rating-score">Resort</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Villa Pribadi</span><span class="amenity-tag">Spa</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 15.000.000</span>
+                <span class="hotel-price-current">Rp 12.500.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="amanjiwo-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="AYANA Resort and Spa, BALI.jpg" alt="Villa Ayana Bali - Jimbaran, Bali" loading="lazy" width="600" height="400">
+              <span class="hotel-badge ">Populer</span>
+              <span class="hotel-score">9.6</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Jimbaran, Bali</div>
+              <h3 class="hotel-card-title"><a href="ayana-detail.html">Villa Ayana Bali</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 5 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+                <span class="rating-score">Villa</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Kolam Renang</span><span class="amenity-tag">Spa</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 8.500.000</span>
+                <span class="hotel-price-current">Rp 6.750.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="ayana-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="the ritz carlton bali.jpg" alt="The Ritz-Carlton Bali - Nusa Dua, Bali" loading="lazy" width="600" height="400">
+              <span class="hotel-badge ">Populer</span>
+              <span class="hotel-score">9.4</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Nusa Dua, Bali</div>
+              <h3 class="hotel-card-title"><a href="carlton-detail.html">The Ritz-Carlton Bali</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 5 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+                <span class="rating-score">Resort</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Pantai</span><span class="amenity-tag">Spa</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 12.000.000</span>
+                <span class="hotel-price-current">Rp 9.800.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="carlton-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="kempinski jkt.jpg" alt="Hotel Indonesia Kempinski - Bundaran HI, Jakarta" loading="lazy" width="600" height="400">
+              <span class="hotel-badge hotel-badge--new">Baru</span>
+              <span class="hotel-score">9.2</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Bundaran HI, Jakarta</div>
+              <h3 class="hotel-card-title"><a href="kempinski-detail.html">Hotel Indonesia Kempinski</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 5 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+                <span class="rating-score">Hotel</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Lounge</span><span class="amenity-tag">Spa</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 5.800.000</span>
+                <span class="hotel-price-current">Rp 4.650.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="kempinski-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="plataran komodo.jpg" alt="Plataran Komodo - Nusa Tenggara Timur, Labuan Bajo" loading="lazy" width="600" height="400">
+              <span class="hotel-badge hotel-badge--promo">Promo</span>
+              <span class="hotel-score">9.0</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Nusa Tenggara Timur, Labuan Bajo</div>
+              <h3 class="hotel-card-title"><a href="plataran-detail.html">Plataran Komodo</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 4 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9734;</span></div>
+                <span class="rating-score">Resort</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Diving</span><span class="amenity-tag">Restoran</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 7.500.000</span>
+                <span class="hotel-price-current">Rp 5.900.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="plataran-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hotel-card">
+            <div class="hotel-card-image">
+              <img src="grand mercure jkt.jpg" alt="Grand Mercure Jakarta - Menteng, Jakarta" loading="lazy" width="600" height="400">
+              <span class="hotel-badge hotel-badge--promo">Promo</span>
+              <span class="hotel-score">8.9</span>
+            </div>
+            <div class="hotel-card-body">
+              <div class="hotel-card-location"><span aria-hidden="true">&#9906;</span> Menteng, Jakarta</div>
+              <h3 class="hotel-card-title"><a href="grand-detail.html">Grand Mercure Jakarta</a></h3>
+              <div class="hotel-card-rating">
+                <div class="stars" aria-label="Rating 5 bintang"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+                <span class="rating-score">Hotel</span>
+              </div>
+              <div class="hotel-card-amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Gym</span><span class="amenity-tag">Meeting</span></div>
+            </div>
+            <div class="hotel-card-footer">
+              <div class="hotel-price">
+                <span class="hotel-price-old">Rp 3.200.000</span>
+                <span class="hotel-price-current">Rp 2.450.000 <span class="hotel-price-per">/malam</span></span>
+              </div>
+              <div class="hotel-card-actions">
+                <a href="grand-detail.html" class="btn btn-outline btn-sm">Detail</a>
+                <a href="reservation.html" class="btn btn-primary btn-sm">Pesan</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================
+         WHY CHOOSE US / FEATURES
+         ============================================ -->
+    <section class="features" aria-label="Keunggulan BookingAja">
+      <div class="container">
+
+        <div class="section-title">
+          <span class="eyebrow">Mengapa BookingAja</span>
+          <h2>Standar layanan yang tak berkompromi</h2>
+          <p>Kami percaya perjalanan terbaik dimulai dari ketenangan pikiran. Karena itu setiap detail — dari pemesanan hingga serah terima kunci — dirancang agar Anda hanya perlu menikmati momennya.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card delay-1">
+            <div class="feature-icon" aria-hidden="true">&#9734;</div>
+            <h3>Jaminan Harga Terbaik</h3>
+            <p>Temukan harga lebih rendah di tempat lain? Kami mencocokkannya tanpa pertanyaan.</p>
+          </div>
+          <div class="feature-card delay-2">
+            <div class="feature-icon" aria-hidden="true">&#9879;</div>
+            <h3>Pembayaran Aman</h3>
+            <p>Transaksi terenkripsi dengan kartu kredit, transfer bank, e-wallet, hingga cicilan.</p>
+          </div>
+          <div class="feature-card delay-3">
+            <div class="feature-icon" aria-hidden="true">&#9742;</div>
+            <h3>Concierge 24/7</h3>
+            <p>Tim kami siap membantu perubahan reservasi maupun kebutuhan darurat kapan saja.</p>
+          </div>
+          <div class="feature-card delay-4">
+            <div class="feature-icon" aria-hidden="true">&#9830;</div>
+            <h3>Pilihan Premium</h3>
+            <p>Hanya hotel dan villa bintang lima yang telah lulus kurasi ketat BookingAja.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================
+         TENTANG KAMI
+         ============================================ -->
+    <section class="about-home" id="tentang" aria-label="Tentang BookingAja">
+      <div class="container">
+        <div class="about-home-grid">
+          <figure class="about-home-media">
+            <img src="suite room.jpg" alt="Detail kamar suite mewah BookingAja" loading="lazy">
+            <figcaption><strong>9.7</strong><span>Rata-rata rating tamu</span></figcaption>
+          </figure>
+          <div class="about-home-text">
+            <span class="eyebrow">Tentang Kami</span>
+            <h2>Ketenangan yang dirancang, bukan kebetulan</h2>
+            <p>BookingAja lahir dari keyakinan bahwa kemewahan sejati bersifat tenang. Kami mengurasi properti yang memiliki karakter arsitektur kuat, privasi tinggi, dan pelayanan personal — lalu memastikan setiap reservasi berjalan mulus dari awal hingga akhir.</p>
+            <p>Lebih dari 50.000 tamu telah mempercayakan perjalanan mereka kepada kami, dengan tingkat kepuasan 98% dan waktu respons concierge di bawah 5 menit.</p>
+            <div class="about-home-stats">
+              <div><strong>98%</strong><span>Kepuasan Tamu</span></div>
+              <div><strong>4.9/5</strong><span>Rating Layanan</span></div>
+              <div><strong>120+</strong><span>Kota &amp; Destinasi</span></div>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Hubungi Concierge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS (Enhanced)
+         ============================================ -->
+    <section class="testimonials" aria-label="Testimoni tamu">
+      <div class="container">
+
+        <div class="section-title">
+          <span class="eyebrow">Kata Tamu Kami</span>
+          <h2>Cerita dari mereka yang telah menginap</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-text">&ldquo;Proses reservasi sangat mudah dan cepat. Vila yang kami dapatkan bahkan lebih indah dari foto-fotonya, dan concierge membantu mengatur seluruh tur privat kami.&rdquo;</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RA</div>
+              <div class="testimonial-info">
+                <h4>Ratna Ardianti</h4>
+                <p>Pengusaha, Jakarta</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-text">&ldquo;Saya sudah berkali-kali memesan melalui BookingAja dan tidak pernah kecewa. Harga selalu kompetitif, dan setiap detail permintaan kami dipenuhi dengan rapi.&rdquo;</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">BW</div>
+              <div class="testimonial-info">
+                <h4>Budi Wicaksono</h4>
+                <p>Konsultan, Surabaya</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-text">&ldquo;Amanjiwo untuk bulan madu kami menjadi pengalaman yang tak terlupakan. Tim layanan pelanggan sangat responsif menyesuaikan setiap detail permintaan.&rdquo;</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">DS</div>
+              <div class="testimonial-info">
+                <h4>Diana Sutanto</h4>
+                <p>Dokter, Bandung</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================
+         PROMO BANNER (CTA Section - Enhanced)
+         ============================================ -->
+    <section class="promo-banner" aria-label="Promo spesial">
+      <div class="container">
+        <div class="promo-banner-inner">
+          <span class="eyebrow">Penawaran Musim Ini</span>
+          <h2>Hemat hingga <span class="highlight">40%</span> untuk menginap akhir pekan</h2>
+          <p>Gunakan kode di bawah saat melakukan reservasi untuk menikmati potongan eksklusif pada hotel dan villa pilihan. Berlaku untuk pemesanan langsung melalui BookingAja.</p>
+          <p class="promo-code">Kode <span class="promo-code-value">WEEKEND40</span></p>
+          <a href="promo.html" class="btn btn-primary btn-lg btn-pulse">Semua Promo</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>

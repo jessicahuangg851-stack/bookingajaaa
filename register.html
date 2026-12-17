@@ -1,0 +1,139 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BookingAja - Daftar akun baru untuk reservasi hotel dan villa mewah."
+    />
+    <meta name="author" content="BookingAja" />
+    <title>Daftar Akun - BookingAja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style (1).css" />
+    <link rel="stylesheet" href="bookingaja.css" />
+    <link rel="stylesheet" href="features.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">
+              BOOKING<span>AJA</span><small>Luxury Stays</small>
+            </div>
+          </a>
+          <nav class="main-nav" aria-label="Navigasi utama">
+            <ul>
+              <li><a href="index.html">Beranda</a></li>
+              <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+              <li><a href="promo.html">Promo</a></li>
+              <li><a href="contact.html">Kontak</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="login-page" aria-label="Halaman pendaftaran">
+        <aside class="login-aside" aria-hidden="true">
+          <a href="index.html" class="logo"
+            ><div class="logo-icon">BJ</div>
+            <div class="logo-text">
+              BOOKING<span>AJA</span><small>Luxury Stays</small>
+            </div></a
+          >
+          <div class="login-aside-copy">
+            <span class="eyebrow">Keanggotaan</span>
+            <h2>Satu akun untuk semua perjalanan Anda.</h2>
+            <p>
+              Daftar sekarang dan nikmati riwayat reservasi, promo eksklusif,
+              dan concierge 24 jam.
+            </p>
+          </div>
+        </aside>
+        <div class="login-container">
+          <div class="login-card">
+            <div class="login-header">
+              <h1>Buat akun <span class="highlight">baru</span></h1>
+              <p>
+                Sistem akan memverifikasi akun Anda saat pendaftaran (FR-16)
+              </p>
+            </div>
+            <div id="registerAlert" class="feature-hidden"></div>
+            <form id="registerForm" class="feature-form" novalidate>
+              <div class="form-group">
+                <label for="reg-nama">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="reg-nama"
+                  placeholder="Nama lengkap"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input
+                  type="password"
+                  id="reg-password"
+                  placeholder="Minimal 8 karakter, ada huruf &amp; angka"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-password2">Konfirmasi Password</label>
+                <input
+                  type="password"
+                  id="reg-password2"
+                  placeholder="Ulangi password"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Nomor Telepon</label>
+                <input
+                  type="tel"
+                  id="reg-phone"
+                  placeholder="08xxxxxxxxxx"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                Daftar &amp; Verifikasi
+              </button>
+            </form>
+            <div class="login-footer">
+              <p>Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+
+    <script src="features.js"></script>
+  </body>
+</html>

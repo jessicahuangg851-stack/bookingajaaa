@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookingAja - Masuk ke akun Anda untuk mengakses reservasi hotel dan villa mewah.">
+  <meta name="keywords" content="login BookingAja, masuk akun, reservasi hotel, penginapan premium">
+  <meta name="author" content="BookingAja">
+  <title>Login - BookingAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+</head>
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="login.html" class="btn btn-primary btn-sm active" aria-current="page">Login</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT - LOGIN PAGE
+       ============================================ -->
+  <main id="main-content">
+
+    <section class="login-page" aria-label="Halaman login">
+      <aside class="login-aside" aria-hidden="true">
+        <a href="index.html" class="logo"><div class="logo-icon">BJ</div><div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div></a>
+        <div class="login-aside-copy">
+          <span class="eyebrow">Keanggotaan</span>
+          <h2>Akses privat ke koleksi hotel &amp; villa terbaik Indonesia.</h2>
+          <p>Riwayat reservasi, promo eksklusif, dan concierge 24 jam — semuanya dalam satu akun.</p>
+        </div>
+      </aside>
+      <div class="login-container">
+
+        <div class="login-card">
+
+          <!-- Login Header -->
+          <div class="login-header">
+            <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+              <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+            </a>
+            <h1>Selamat datang <span class="highlight">kembali</span></h1>
+            <p>Masuk untuk melanjutkan perjalanan Anda</p>
+          </div>
+
+          <!-- CSS-only Tab Radio Inputs (must be direct children of login-card for sibling selectors) -->
+          <input type="radio" id="tab-admin" name="login-tab">
+          <input type="radio" id="tab-tamu" name="login-tab" checked>
+          <input type="radio" id="tab-internal" name="login-tab">
+
+          <!-- Tab Labels -->
+          <div class="login-tabs">
+            <label for="tab-admin">Admin</label>
+            <label for="tab-tamu">Tamu</label>
+            <label for="tab-internal">Internal</label>
+          </div>
+
+          <!-- Tab Content: Admin -->
+          <div class="tab-content content-admin">
+            <span class="role-badge role-badge--admin">Akses Administrator</span>
+            <form id="admin-login-form" class="role-login-form" data-role="admin" action="admin.html" method="GET">
+              <input type="hidden" name="role" value="admin">
+              <div class="form-group">
+                <label for="admin-email">Email / Username</label>
+                <input type="text" id="admin-email" name="admin-email" placeholder="Masukkan email atau username" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="admin-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="admin-remember" name="admin-remember"> Ingat saya
+                </label>
+                <a href="reset.html" class="forgot-link">Lupa password?</a>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Admin</h3>
+                <ul>
+                  <li>Kelola reservasi dan data kamar</li>
+                  <li>Tambah promo dan lihat laporan</li>
+                  <li>Pantau status pemesanan tamu</li>
+                </ul>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Admin</button>
+            </form>
+            <p class="login-note">Khusus untuk staf manajemen hotel</p>
+          </div>
+
+          <!-- Tab Content: Tamu (default shown) -->
+          <div class="tab-content content-tamu">
+            <span class="role-badge role-badge--tamu">Akses Tamu</span>
+            <form id="tamu-login-form" class="role-login-form" data-role="tamu" action="profile.html" method="GET">
+              <input type="hidden" name="role" value="tamu">
+              <div class="form-group">
+                <label for="tamu-email">Email</label>
+                <input type="email" id="tamu-email" name="tamu-email" placeholder="Masukkan alamat email" required>
+              </div>
+              <div class="form-group">
+                <label for="tamu-password">Password</label>
+                <input type="password" id="tamu-password" name="tamu-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="tamu-remember" name="tamu-remember"> Ingat saya
+                </label>
+                <a href="reset.html" class="forgot-link">Lupa password?</a>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Tamu</h3>
+                <ul>
+                  <li>Pesan kamar dan cek promo</li>
+                  <li>Lihat riwayat reservasi</li>
+                  <li>Akses profil dan penawaran khusus</li>
+                </ul>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+            </form>
+            <div class="login-divider">atau</div>
+            <p class="login-note">Masuk juga tersedia melalui akun Google atau Facebook</p>
+          </div>
+
+          <!-- Tab Content: Internal -->
+          <div class="tab-content content-internal">
+            <span class="role-badge role-badge--internal">Akses Internal</span>
+            <form id="internal-login-form" class="role-login-form" data-role="internal" action="profile.html" method="GET">
+              <input type="hidden" name="role" value="internal">
+              <div class="form-group">
+                <label for="internal-id">ID Karyawan</label>
+                <input type="text" id="internal-id" name="internal-id" placeholder="Masukkan ID karyawan" required>
+              </div>
+              <div class="form-group">
+                <label for="internal-password">Password</label>
+                <input type="password" id="internal-password" name="internal-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="internal-remember" name="internal-remember"> Ingat saya
+                </label>
+              </div>
+              <div class="role-features">
+                <h3>Fitur Staff</h3>
+                <ul>
+                  <li>Konfirmasi reservasi dan check-in tamu</li>
+                  <li>Update status kamar dan layanan</li>
+                  <li>Kelola tugas operasional hotel</li>
+                </ul>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Masuk sebagai Staff</button>
+            </form>
+            <p class="login-note">Khusus untuk karyawan dan staf operasional</p>
+          </div>
+
+          <!-- Login Footer -->
+          <div class="login-footer">
+            <p>Lupa kata sandi? <a href="reset.html">Reset kata sandi di sini</a></p>
+            <p>Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER (Simplified)
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

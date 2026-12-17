@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard admin BookingAja - Lihat semua reservasi terkonfirmasi dan kelola pemesanan.">
+  <meta name="keywords" content="admin dashboard, reservasi terkonfirmasi, BookingAja, manajemen reservasi">
+  <meta name="author" content="BookingAja">
+  <title>Admin Dashboard - BookingAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com  " crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+  <link rel="stylesheet" href="features.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="owner.html" class="btn btn-outline btn-sm">Pemilik Web</a>
+          <a href="login.html" class="btn btn-primary btn-sm" id="adminLogoutButton">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero" aria-label="Halaman Admin">
+      <div class="container">
+        <div class="page-hero-content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Admin Dashboard</span>
+          </nav>
+          <h1>Admin Dashboard</h1>
+          <p>Kelola reservasi terkonfirmasi dan pantau aktivitas pemesanan di BookingAja.</p>
+          <ul class="admin-nav-list" aria-label="Menu admin">
+            <li><a href="#panel-reservasi">Reservasi (FR-10)</a></li>
+            <li><a href="#panel-akomodasi">Akomodasi (FR-08)</a></li>
+            <li><a href="#panel-harga">Harga &amp; Promo (FR-09)</a></li>
+            <li><a href="#panel-cs">Customer Service (FR-11)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" aria-label="Dashboard Admin">
+      <div class="container">
+        <div class="admin-summary">
+          <div class="dashboard-stat-card">
+            <div class="stat-icon stat-icon--booking" aria-hidden="true">&#9745;</div>
+            <div class="stat-info">
+              <span id="admin-total-reservations" class="stat-value">0</span>
+              <span class="stat-label">Total Reservasi</span>
+            </div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="stat-icon stat-icon--confirmed" aria-hidden="true">&#10003;</div>
+            <div class="stat-info">
+              <span id="admin-confirmed-count" class="stat-value">0</span>
+              <span class="stat-label">Terkonfirmasi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>Reservasi Terkonfirmasi</h2>
+            <p>Semua reservasi yang disimpan setelah konfirmasi oleh tamu akan ditampilkan di sini.</p>
+          </div>
+
+          <div class="admin-actions">
+            <button id="admin-add-toggle" class="btn btn-primary btn-sm" type="button">Tambah Data Reservasi</button>
+          </div>
+
+          <div id="admin-add-form-container" class="admin-add-form-container hidden">
+            <form id="adminAddReservationForm" class="admin-add-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="nama-depan-admin">Nama Depan</label>
+                  <input id="nama-depan-admin" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="nama-belakang-admin">Nama Belakang</label>
+                  <input id="nama-belakang-admin" type="text" required>
+                </div>
+                <div class="form-group">
+                  <label for="email-admin">Email</label>
+                  <input id="email-admin" type="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="telepon-admin">Telepon</label>
+                  <input id="telepon-admin" type="tel" required>
+                </div>
+                <div class="form-group">
+                  <label for="hotel-admin">Hotel</label>
+                  <input id="hotel-admin" type="text" value="Villa Ayana Bali" required>
+                </div>
+                <div class="form-group">
+                  <label for="room-type-admin">Tipe Kamar</label>
+                  <select id="room-type-admin" required>
+                    <option value="deluxe">Deluxe Room</option>
+                    <option value="suite">Suite Premium</option>
+                    <option value="pool-villa">Pool Villa</option>
+                    <option value="presidential">Presidential Suite</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="checkin-admin">Check-in</label>
+                  <input id="checkin-admin" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="checkout-admin">Check-out</label>
+                  <input id="checkout-admin" type="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="jumlah-kamar-admin">Jumlah Kamar</label>
+                  <input id="jumlah-kamar-admin" type="number" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                  <label for="dewasa-admin">Dewasa</label>
+                  <input id="dewasa-admin" type="number" min="1" value="2" required>
+                </div>
+                <div class="form-group">
+                  <label for="anak-admin">Anak</label>
+                  <input id="anak-admin" type="number" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                  <label for="pembayaran-admin">Metode Pembayaran</label>
+                  <select id="pembayaran-admin" required>
+                    <option value="Transfer Bank">Transfer Bank</option>
+                    <option value="Kartu Kredit">Kartu Kredit</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Bayar di Hotel">Bayar di Hotel</option>
+                  </select>
+                </div>
+                <div class="form-group form-group-full">
+                  <label for="permintaan-khusus-admin">Permintaan Khusus</label>
+                  <textarea id="permintaan-khusus-admin" rows="3" placeholder="Opsional"></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Data</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="admin-reservations-list" class="admin-reservations-list"></div>
+        </div>
+
+        <section id="panel-akomodasi" class="feature-section" aria-label="Kelola data hotel dan villa">
+          <div class="feature-card">
+            <span class="fr-code">FR-08</span>
+            <h2>Kelola Data Hotel &amp; Villa</h2>
+            <button id="accommodation-add-toggle" class="btn btn-primary btn-sm" type="button" style="margin:.75rem 0;">Tambah Akomodasi</button>
+            <div id="accommodation-add-container" class="feature-hidden feature-form">
+              <form id="accommodationAddForm">
+                <div class="form-group">
+                  <label for="akm-nama">Nama Hotel / Villa</label>
+                  <input type="text" id="akm-nama" required>
+                </div>
+                <div class="form-group">
+                  <label for="akm-lokasi">Lokasi</label>
+                  <input type="text" id="akm-lokasi" required>
+                </div>
+                <div class="form-group">
+                  <label for="akm-jenis">Jenis</label>
+                  <select id="akm-jenis"><option value="hotel">Hotel</option><option value="villa">Villa</option></select>
+                </div>
+                <div class="form-group">
+                  <label for="akm-harga">Harga per Malam (Rp)</label>
+                  <input type="number" id="akm-harga" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Simpan Akomodasi</button>
+              </form>
+            </div>
+            <div class="feature-table-wrap" style="margin-top:1rem;">
+              <table class="feature-table">
+                <thead><tr><th>ID</th><th>Nama</th><th>Lokasi</th><th>Jenis</th><th>Harga/Malam</th><th>Aksi</th></tr></thead>
+                <tbody id="admin-akomodasi-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-harga" class="feature-section" aria-label="Kelola harga, fasilitas, dan promo">
+          <div class="feature-card">
+            <span class="fr-code">FR-09</span>
+            <h2>Kelola Harga, Fasilitas &amp; Promo</h2>
+            <p>Setiap perubahan yang Anda input akan langsung tersimpan.</p>
+            <div class="feature-table-wrap" style="margin-top:1rem;">
+              <table class="feature-table">
+                <thead><tr><th>Akomodasi</th><th>Harga (Rp)</th><th>Fasilitas</th><th>Promo</th><th>Aksi</th></tr></thead>
+                <tbody id="admin-harga-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-cs" class="feature-section" aria-label="Layanan customer service">
+          <div class="feature-card">
+            <span class="fr-code">FR-11</span>
+            <h2>Pertanyaan &amp; Kendala Pengguna (Customer Service)</h2>
+            <div id="admin-cs-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

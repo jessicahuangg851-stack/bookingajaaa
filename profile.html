@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard profil pengguna BookingAja - Kelola reservasi, lihat riwayat pemesanan, dan kelola akun Anda.">
+  <meta name="keywords" content="profil pengguna, dashboard, reservasi saya, riwayat pemesanan, BookingAja">
+  <meta name="author" content="BookingAja">
+  <title>Dashboard Saya - BookingAja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style (1).css">
+  <link rel="stylesheet" href="bookingaja.css">
+</head>
+<body>
+
+  <!-- ============================================
+       SKIP NAVIGATION (Accessibility)
+       ============================================ -->
+  <a href="#main-content" class="skip-nav">Langsung ke konten utama</a>
+
+  <!-- ============================================
+       HEADER & NAVIGATION
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+          <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+        </a>
+
+        <!-- Mobile Menu Toggle (CSS-only checkbox hack) -->
+        <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigasi">
+        <label for="menu-toggle" class="menu-toggle-label" aria-label="Buka menu navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo</a></li>
+            <li><a href="contact.html">Kontak</a></li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <a href="profile.html" class="btn btn-primary btn-sm">Profil</a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ============================================
+         PAGE HERO SECTION
+         ============================================ -->
+    <section class="page-hero" aria-label="Halaman Profil">
+      <div class="container">
+        <div class="page-hero-content">
+
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">Profil</span>
+          </nav>
+
+          <h1>Dashboard Saya</h1>
+          <p>Kelola reservasi, lihat riwayat pemesanan, dan atur akun Anda</p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PROFILE LAYOUT
+         ============================================ -->
+    <section aria-label="Profil pengguna">
+      <div class="container">
+        <div class="profile-layout">
+
+          <!-- ========================
+               PROFILE SIDEBAR
+               ======================== -->
+          <aside class="profile-sidebar" aria-label="Menu profil">
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+              <div class="profile-avatar" aria-hidden="true" id="profileInitials">BJ</div>
+              <h3 id="profileName">Tamu BookingAja</h3>
+              <p class="profile-email" id="profileEmail">tamu@bookingaja.id</p>
+              <span class="profile-role">Member Gold</span>
+            </div>
+
+            <!-- Profile Navigation -->
+            <nav class="profile-nav" aria-label="Menu profil pengguna">
+              <ul>
+                <li><a href="#dashboard" class="active" aria-current="page">Dashboard</a></li>
+                <li><a href="#booking-history">Riwayat Reservasi</a></li>
+                <li><a href="hotels.html">Favorit</a></li>
+                <li><a href="#">Pengaturan</a></li>
+                <li><a href="#" id="profileLogoutButton">Keluar</a></li>
+              </ul>
+            </nav>
+
+          </aside>
+
+          <!-- ========================
+               PROFILE MAIN
+               ======================== -->
+          <div class="profile-main" id="dashboard">
+
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+              <div>
+                <h2>Selamat Datang, Angel!</h2>
+                <p>Kelola reservasi dan pantau aktivitas pemesanan Anda</p>
+              </div>
+              <a href="reservation.html" class="btn btn-primary">Buat Reservasi Baru</a>
+            </div>
+
+            <!-- ============================================
+                 ENHANCED DASHBOARD STATS
+                 ============================================ -->
+            <div class="dashboard-stats">
+
+              <!-- Stat: Total Reservasi -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--booking" aria-hidden="true">&#9745;</div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-bookings">0</span>
+                  <span class="stat-label">Total Reservasi</span>
+                </div>
+              </a>
+
+              <!-- Stat: Dikonfirmasi -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--upcoming" aria-hidden="true">&#9200;</div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-confirmed">0</span>
+                  <span class="stat-label">Dikonfirmasi</span>
+                </div>
+              </a>
+
+              <!-- Stat: Selesai -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--completed" aria-hidden="true">&#10003;</div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-completed">0</span>
+                  <span class="stat-label">Selesai</span>
+                </div>
+              </a>
+
+              <!-- Stat: Dibatalkan -->
+              <a href="#booking-history" class="dashboard-stat-card dashboard-stat-link">
+                <div class="stat-icon stat-icon--cancelled" aria-hidden="true">&#10007;</div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-cancelled">0</span>
+                  <span class="stat-label">Dibatalkan</span>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- ============================================
+                 ENHANCED BOOKING HISTORY - DETAIL CARDS
+                 ============================================ -->
+            <section class="booking-history" id="booking-history" aria-label="Riwayat reservasi">
+              <div class="booking-history-header">
+                <h3>Riwayat Reservasi</h3>
+                <a href="hotels.html">Buat Reservasi</a>
+              </div>
+              <div class="booking-history-controls">
+                <label class="sr-only" for="booking-search">Cari ID transaksi, akomodasi, atau tipe kamar</label>
+                <input type="search" id="booking-search" placeholder="Cari ID transaksi, akomodasi, atau kamar">
+                <label class="sr-only" for="booking-status-filter">Filter status transaksi</label>
+                <select id="booking-status-filter">
+                  <option value="">Semua status</option>
+                  <option value="pending">Menunggu pembayaran</option>
+                  <option value="confirmed">Dikonfirmasi</option>
+                  <option value="completed">Selesai</option>
+                  <option value="cancelled">Dibatalkan</option>
+                </select>
+              </div>
+
+              <p class="payment-demo-note">Pembayaran dan refund di situs ini hanya simulasi lokal. Riwayat tersimpan di browser yang digunakan untuk membuat reservasi.</p>
+
+              <div class="booking-cards" id="booking-cards">              </div>
+            </section>
+
+            <!-- ============================================
+                 FORM INPUT HISTORY
+                 Menampilkan list hasil inputan form pengguna
+                 (field per field, bukan langsung hasil)
+                 ============================================ -->
+
+            <!-- ============================================
+                 QUICK ACTIONS
+                 ============================================ -->
+            <section class="quick-actions" aria-label="Aksi cepat">
+              <div class="quick-actions-header">
+                <h3>Aksi Cepat</h3>
+              </div>
+              <div class="quick-actions-grid">
+
+                <a href="hotels.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9734;</div>
+                  <h4>Jelajahi Hotel</h4>
+                  <p>Temukan penginapan baru</p>
+                </a>
+
+                <a href="reservation.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9998;</div>
+                  <h4>Buat Reservasi</h4>
+                  <p>Pesan kamar sekarang</p>
+                </a>
+
+                <a href="promo.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9830;</div>
+                  <h4>Lihat Promo</h4>
+                  <p>Penawaran terbaik hari ini</p>
+                </a>
+
+                <a href="contact.html" class="quick-action-card">
+                  <div class="quick-action-icon" aria-hidden="true">&#9742;</div>
+                  <h4>Hubungi Kami</h4>
+                  <p>Butuh bantuan?</p>
+                </a>
+
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="BookingAja - Beranda">
+            <div class="logo-icon">BJ</div>
+            <div class="logo-text">BOOKING<span>AJA</span><small>Luxury Stays</small></div>
+          </a>
+          <p>Koleksi hotel dan villa bintang lima terkurasi di seluruh Indonesia. Reservasi mudah, harga terbaik, dan concierge yang siap 24 jam untuk setiap perjalanan Anda.</p>
+          <div class="footer-social">
+            <a href="mailto:concierge@bookingaja.id" aria-label="Email">@</a>
+            <a href="tel:+622150001234" aria-label="Telepon">&#9742;</a>
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener">in</a>
+          </div>
+        </div>
+
+        <!-- Jelajahi Column -->
+        <div class="footer-column">
+          <h4>Jelajahi</h4>
+          <ul>
+            <li><a href="hotels.html">Hotel &amp; Villa</a></li>
+            <li><a href="promo.html">Promo Spesial</a></li>
+            <li><a href="contact.html">Bantuan &amp; FAQ</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Concierge Column -->
+        <div class="footer-column">
+          <h4>Concierge</h4>
+          <ul>
+            <li>Jl. Jend. Sudirman Kav. 52, Jakarta</li>
+            <li><a href="tel:+622150001234">+62 21 5000 1234</a></li>
+            <li><a href="mailto:concierge@bookingaja.id">concierge@bookingaja.id</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 BookingAja. Seluruh hak cipta dilindungi.</p>
+        <div>
+          <a href="contact.html">Kebijakan Privasi</a>
+          <a href="contact.html">Syarat &amp; Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>
